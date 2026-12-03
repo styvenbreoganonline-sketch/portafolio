@@ -644,24 +644,27 @@ footer b{color:var(--ivory);font-weight:600}
 <script>
 /* =====================================================================
    1) TUS VIDEOS — añade o cambia aquí (id = lo que va después de /shorts/)
-   categoria: 'motion' | 'marca' | 'promo'   (o añade otra en CATEGORIAS)
+   categoria: 'persona' | 'motion' | 'stock'   (o añade otra en CATEGORIAS)
+   nota: tu puntuación del 1 al 10. La web los ordena sola de mayor a menor
+   (a igual nota, se respeta el orden en que aparecen aquí).
    ===================================================================== */
 const VIDEOS = [
-  { id:'hM0b4u1dYBU', titulo:'Campus de fútbol · Venta',   detalle:'Persona a cámara · venta',     categoria:'persona' },
-  { id:'dNODj-0Ul6c', titulo:'Primera impresión',          detalle:'Motion graphics · ritmo rápido', categoria:'motion' },
-  { id:'j9jSGk6WF4c', titulo:'Reserva por WhatsApp',       detalle:'Stock · llamada a la acción',  categoria:'stock'   },
-  { id:'V_ZiCx9AJf8', titulo:'Entrenadora · Rutinas',      detalle:'Persona · fitness',            categoria:'persona' },
-  { id:'ZQDohHSq5hE', titulo:'Un video abre la puerta',    detalle:'Motion graphics · ilustración', categoria:'motion' },
-  { id:'wTPXeopvbYE', titulo:'Barbería · Marca urbana',    detalle:'Stock real · marca',           categoria:'stock'   },
-  { id:'-VzuXjChayc', titulo:'Campus de fútbol · Navidad', detalle:'Persona a cámara · campaña',   categoria:'persona' },
-  { id:'dhqyFFLqMEw', titulo:'Hamburguesa · Efectos',      detalle:'Motion · producto en loop',    categoria:'motion'  },
-  { id:'f9CQ-BYQmfE', titulo:'Hallacas · Marca',           detalle:'Stock de producto · marca',    categoria:'stock'   },
-  { id:'0iQ2CJiVXAY', titulo:'Tiendas de ropa · Promo',    detalle:'Persona · anuncio',            categoria:'persona' },
-  { id:'mZSDCklJoFo', titulo:'Ganchos que contradicen',    detalle:'Motion · educativo',           categoria:'motion'  },
-  { id:'yQvLf4HPvlk', titulo:'Salón de uñas · Elegante',   detalle:'Stock · estética elegante',    categoria:'stock'   },
-  { id:'8NExpCiX27U', titulo:'Ferretería · Marca',         detalle:'Persona · edición al beat',    categoria:'persona' },
-  { id:'f4o-07OaKo8', titulo:'Antes y después',            detalle:'Persona · edición dinámica',   categoria:'persona' },
+  { id:'ZQDohHSq5hE', nota:9.5,  titulo:'Un video abre la puerta',    detalle:'Motion graphics · ilustración', categoria:'motion' },
+  { id:'dNODj-0Ul6c', nota:9,    titulo:'Primera impresión',          detalle:'Motion graphics · ritmo rápido', categoria:'motion' },
+  { id:'dhqyFFLqMEw', nota:8.85, titulo:'Hamburguesa · Efectos',      detalle:'Motion · producto en loop',    categoria:'motion'  },
+  { id:'V_ZiCx9AJf8', nota:8.75, titulo:'Entrenadora · Rutinas',      detalle:'Persona · fitness',            categoria:'persona' },
+  { id:'wTPXeopvbYE', nota:8.75, titulo:'Barbería · Marca urbana',    detalle:'Stock real · marca',           categoria:'stock'   },
+  { id:'0iQ2CJiVXAY', nota:8,    titulo:'Tiendas de ropa · Promo',    detalle:'Persona · anuncio',            categoria:'persona' },
+  { id:'mZSDCklJoFo', nota:8,    titulo:'Ganchos que contradicen',    detalle:'Motion · educativo',           categoria:'motion'  },
+  { id:'yQvLf4HPvlk', nota:8,    titulo:'Salón de uñas · Elegante',   detalle:'Stock · estética elegante',    categoria:'stock'   },
+  { id:'j9jSGk6WF4c', nota:7.85, titulo:'Reserva por WhatsApp',       detalle:'Stock · llamada a la acción',  categoria:'stock'   },
+  { id:'-VzuXjChayc', nota:7.75, titulo:'Campus de fútbol · Navidad', detalle:'Persona a cámara · campaña',   categoria:'persona' },
+  { id:'8NExpCiX27U', nota:7.5,  titulo:'Ferretería · Marca',         detalle:'Persona · edición al beat',    categoria:'persona' },
+  { id:'f4o-07OaKo8', nota:7.5,  titulo:'Antes y después',            detalle:'Persona · edición dinámica',   categoria:'persona' },
+  { id:'f9CQ-BYQmfE', nota:6.75, titulo:'Hallacas · Marca',           detalle:'Stock de producto · marca',    categoria:'stock'   },
+  { id:'hM0b4u1dYBU', nota:6,    titulo:'Campus de fútbol · Venta',   detalle:'Persona a cámara · venta',     categoria:'persona' },
 ];
+VIDEOS.sort((a, b) => (b.nota || 0) - (a.nota || 0));
 const CATEGORIAS = { todos:'Todos', persona:'Con persona', motion:'Motion graphics', stock:'Stock y producto' };
 
 /* =====================================================================
